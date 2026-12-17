@@ -49,6 +49,8 @@
   const folderInput = document.getElementById('folder-input');
   const uploadBtn = document.getElementById('uploadBtn');
   const emptyOpenBtn = document.getElementById('emptyOpen');
+  const exampleBtn = document.getElementById('exampleBtn');
+  const emptyExampleBtn = document.getElementById('emptyExample');
   const tickList = document.getElementById('file-ticklist');
   const loadEmptyState = document.getElementById('load-empty-state');
   const loadEmptyStateDefault = loadEmptyState.innerHTML;
@@ -687,6 +689,56 @@
 
     renderResults();
   }
+
+  // ---- Example data ---------------------------------------------------
+  //
+  // One click fetches the bundled examples/ run (three Kraken2/Bracken
+  // barcodes) plus its sample metadata and taxon tags, then runs it through
+  // the same sniff → tick list → Load selected path as a manual pick, so it
+  // exercises exactly what a user's own files would. Needs the page to be
+  // served over HTTP(S) — fetch() of file:// URLs is blocked by browsers.
+  const EXAMPLE_RUN_FILES = [
+    'barcode39.breport', 'barcode39.bracken',
+    'barcode40.breport', 'barcode40.bracken',
+    'barcode42.breport', 'barcode42.bracken',
+  ];
+
+  async function fetchExampleText(name) {
+    const response = await fetch(`examples/${name}`);
+    if (!response.ok) throw new Error(`examples/${name}: HTTP ${response.status}`);
+    return response.text();
+  }
+
+  async function loadExampleData() {
+    const buttons = [exampleBtn, emptyExampleBtn];
+    buttons.forEach((b) => { b.disabled = true; });
+    try {
+      const [runTexts, metadataText, tagsText] = await Promise.all([
+        Promise.all(EXAMPLE_RUN_FILES.map(fetchExampleText)),
+        fetchExampleText('sample-metadata.tsv'),
+        fetchExampleText('taxon-category-tags.tsv'),
+      ]);
+      const files = EXAMPLE_RUN_FILES.map((name, i) => new File([runTexts[i]], name, { type: 'text/plain' }));
+      await handleFiles(files);
+      await loadSelected();
+
+      sampleMetadataFile = parseSampleMetadata(metadataText);
+      metadataUploadError = '';
+      for (const sample of run.samples.values()) {
+        sample.metadata = sampleMetadataFile.rowsById.get(sample.id) || null;
+      }
+      taxonTagListText = tagsText;
+      renderResults();
+    } catch (err) {
+      console.error(err);
+      alert(`Could not load the example data: ${err.message}`);
+    } finally {
+      buttons.forEach((b) => { b.disabled = false; });
+    }
+  }
+
+  exampleBtn.addEventListener('click', loadExampleData);
+  emptyExampleBtn.addEventListener('click', loadExampleData);
 
   loadBtn.addEventListener('click', () => {
     loadSelected().catch((err) => {

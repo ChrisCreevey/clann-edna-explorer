@@ -50,9 +50,9 @@ header nav{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 header nav a{color:var(--muted);text-decoration:none;font-size:12.5px;white-space:nowrap}
 header nav a:hover{color:var(--accent)}
 header .spacer{flex:1}
-header #uploadBtn{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;
+header #uploadBtn,header #exampleBtn{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;
   padding:5px 11px;cursor:pointer;font:inherit;font-size:12.5px}
-header #uploadBtn:hover{border-color:var(--accent);color:var(--accent)}
+header #uploadBtn:hover,header #exampleBtn:hover{border-color:var(--accent);color:var(--accent)}
 button.act#themeBtn{width:auto;border:1px solid var(--line);background:var(--bg);color:var(--ink);
   border-radius:6px;padding:5px 9px;cursor:pointer;font:inherit;font-size:14px;line-height:1}
 button.act#themeBtn:hover{border-color:var(--accent)}
@@ -110,6 +110,8 @@ code{background:var(--panel);border:1px solid var(--line);padding:0.05rem 0.3rem
   padding:8px 16px;cursor:pointer;font:inherit;font-size:13px}
 #empty button:hover{background:var(--accent);color:#fff}
 :root[data-theme="dark"] #empty button:hover{color:var(--stone-900)}
+#empty .hero-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+#empty button:disabled{opacity:.55;cursor:progress}
 #empty .scroll-hint{font-size:12px;opacity:.55;margin-top:6px}
 
 #explorer{padding:14px;display:flex;flex-direction:column;gap:14px;min-height:100%}

@@ -71,6 +71,7 @@
     <span class="spacer"></span>
     <button id="uploadBtn" type="button" title="Pick your classification output files">Choose files&hellip;</button>
     <input id="folder-input" type="file" multiple style="display: none;" />
+    <button id="exampleBtn" type="button" title="Load a three-sample example run from the examples/ folder">Example data</button>
     <button class="act" id="themeBtn" type="button" title="Toggle light/dark">&#9680;</button>
   </header>
 
@@ -129,7 +130,10 @@
             diversity, and ordination. Everything runs locally; nothing is uploaded to a server.
           </div>
           <div class="exts">.bracken &middot; .breport &middot; Lineage TSV &middot; QIIME 2 &middot; other taxonomy tables (TSV/CSV)</div>
-          <button id="emptyOpen" type="button">Choose files&hellip;</button>
+          <div class="hero-actions">
+            <button id="emptyOpen" type="button">Choose files&hellip;</button>
+            <button id="emptyExample" type="button" title="Load a three-sample Kraken2/Bracken run, with sample metadata and taxon tags, from the examples/ folder">Load example data</button>
+          </div>
           <div class="scroll-hint">&darr; About &amp; FAQ</div>
         </div>
         <section class="about" id="about">
